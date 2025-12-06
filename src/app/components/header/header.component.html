@@ -15,9 +15,13 @@
 
       <!-- Botón -->
       <div class="hidden md:block">
-        <a href="#" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition">
-          Empezar
-        </a>
+        @if (authService.authState$ | async; as auth) {
+          @if (auth.isAuthenticated) {
+            <button (click)="authService.logout()" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition">Cerrar sesión</button>
+          } @else {
+            <a [routerLink]="['/login']" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700 transition">Iniciar sesión</a>
+          }
+        }
       </div>
 
       <!-- Menú móvil -->

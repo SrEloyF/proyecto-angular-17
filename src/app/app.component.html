@@ -1,7 +1,11 @@
 <div class="min-h-screen flex flex-col">
-  <app-header />
+  @if (showHeader) {
+    <app-header />
+  }
   <main class="flex-grow">
     <router-outlet />
   </main>
-  <app-footer />
+  @if (showFooter) {
+    <app-footer />
+  }
 </div>

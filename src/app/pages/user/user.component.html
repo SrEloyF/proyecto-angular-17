@@ -1,0 +1,19 @@
+@if (userState$ | async; as state) {
+
+  @if (state.loading) {
+    <p>Cargando usuario...</p>
+  }
+
+  @if (state.error) {
+    <div class="error">
+      <p>Error al cargar el usuario.</p>
+    </div>
+  }
+
+  @if (state.data) {
+    <p><strong>Nombre:</strong> {{ state.data.nombre_usuario }}</p>
+    <p><strong>Email:</strong> {{ state.data.email }}</p>
+    <p><strong>Se unió el día:</strong> {{ state.data.fecha_registro }}</p>
+  }
+
+}
